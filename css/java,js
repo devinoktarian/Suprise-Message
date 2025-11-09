@@ -1,0 +1,90 @@
+const data = {
+  nama: "Sayangku 💕",
+  umur: 20,
+  pesan: `Selamat ulang tahun, cintaku 🌷
+
+Hari ini adalah hari istimewa, hari di mana seseorang yang paling berarti dalam hidupku dilahirkan.
+Terima kasih sudah hadir dan mengisi hidupku dengan begitu banyak kebahagiaan, tawa, dan cinta yang tulus.
+
+Setiap detik bersamamu adalah anugerah, setiap senyum darimu adalah alasan aku bertahan.
+Aku bersyukur karena bisa mengenalmu, mencintaimu, dan dicintai olehmu.
+
+Semoga di usia yang baru ini, semua impianmu semakin dekat untuk terwujud.
+Semoga kamu selalu dikelilingi oleh cinta, keberkahan, dan orang-orang yang tulus menyayangimu.
+
+Aku akan selalu ada di sisimu — bukan hanya di hari ulang tahunmu,
+tapi di setiap langkah, setiap cerita, dan setiap perjalanan hidupmu.
+
+Selamat ulang tahun, sayangku.
+Aku mencintaimu, hari ini, esok, dan selamanya 💖`
+};
+
+// ========== Elemen ==========
+const title = document.getElementById("title");
+const subtitle = document.getElementById("subtitle");
+const message = document.getElementById("message");
+
+title.textContent = `Selamat Ulang Tahun, ${data.nama}! 🎂`;
+subtitle.textContent = `Usia ${data.umur} tahun — semoga penuh cinta dan berkah`;
+
+// ========== Efek Ketik ==========
+function typeText(el, text, speed = 35) {
+  el.textContent = "";
+  let i = 0;
+  const interval = setInterval(() => {
+    el.textContent += text[i];
+    i++;
+    if (i >= text.length) clearInterval(interval);
+  }, speed);
+}
+
+// ========== Tombol ==========
+document.getElementById("reveal").addEventListener("click", () => {
+  typeText(message, data.pesan);
+  startConfetti();
+});
+
+document.getElementById("save").addEventListener("click", () => {
+  alert("💌 Tekan Ctrl+S (Windows) atau Cmd+S (Mac) untuk menyimpan halaman sebagai PDF, atau ambil screenshot!");
+});
+
+// ========== Confetti ==========
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+function startConfetti() {
+  const pieces = Array.from({ length: 120 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * -canvas.height,
+    r: 4 + Math.random() * 5,
+    dx: -1 + Math.random() * 2,
+    dy: 1 + Math.random() * 3,
+    color: ["#ffb6c1", "#ffd1dc", "#ffe4e1", "#f7a8b8", "#ffc0cb"][Math.floor(Math.random() * 5)],
+  }));
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const p of pieces) {
+      p.x += p.dx;
+      p.y += p.dy + Math.sin(p.x / 20) * 0.5;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.ellipse(p.x, p.y, p.r, p.r * 0.6, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (p.y > canvas.height) {
+        p.y = -10;
+        p.x = Math.random() * canvas.width;
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+}

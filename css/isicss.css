@@ -1,0 +1,121 @@
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #ffe1e6, #fff5f7, #ffeef5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+canvas#confetti {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Kartu utama */
+.card {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 25px;
+  padding: 65px;
+  width: 150%;
+  max-width: 750px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  animation: fadeInUp 1.2s ease;
+}
+
+/* Animasi lembut */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h1 {
+  color: #ff4d6d;
+  font-size: 2.4rem;
+  margin-bottom: 10px;
+}
+
+h2 {
+  color: #777;
+  font-size: 1.2rem;
+  margin-bottom: 25px;
+}
+
+.message {
+  font-size: 1rem;
+  color: #333;
+  margin-bottom: 35px;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.btn-group {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+button {
+  padding: 10px 22px;
+  font-size: 1rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  border: none;
+}
+
+button.primary {
+  background: #ff4d6d;
+  color: white;
+}
+
+button.secondary {
+  background: #ffe5ec;
+  color: #ff4d6d;
+  border: 1px solid #ff4d6d;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+footer {
+  position: absolute;
+  bottom: 10px;
+  font-size: 0.9rem;
+  color: #999;
+  text-align: center;
+  width: 100%;
+}
+
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 2s forwards;
+}
+.fade-in-delay {
+  opacity: 0;
+  animation: fadeIn 2s 0.8s forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
